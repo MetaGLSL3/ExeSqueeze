@@ -7,6 +7,6 @@ namespace exesqueeze::ui
     inline winrt::hstring Localized(wchar_t const* key)
     {
         static winrt::Microsoft::Windows::ApplicationModel::Resources::ResourceLoader loader;
-        return loader->GetString(key);
+        return loader.GetString(key);
     }
 }

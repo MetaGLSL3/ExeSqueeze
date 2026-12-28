@@ -23,7 +23,7 @@ namespace fs = std::filesystem;
 namespace
 {
     constexpr wchar_t AppVersion[] = L"1.0.0";
-    constexpr wchar_t SourceUrl[] = L"";  // set once the repository is public
+    constexpr wchar_t SourceUrl[] = L"https://github.com/MetaGLSL3/ExeSqueeze";
     constexpr size_t MaxLog = 500'000;    // characters kept in the log panel
 
     fs::path AppFolder()
