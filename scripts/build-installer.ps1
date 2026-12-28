@@ -10,9 +10,20 @@ $makensis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
 if (-not (Test-Path $makensis)) { $makensis = 'makensis.exe' }
 if (-not (Get-Command $makensis -ErrorAction SilentlyContinue)) { throw 'NSIS makensis not found.' }
 
+$staging = Join-Path $env:TEMP ("ExeSqueeze-publish-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $staging | Out-Null
+Copy-Item (Join-Path $PublishDir '*') $staging -Recurse -Force
+Get-ChildItem $staging -Recurse -File |
+    Where-Object { $_.Extension -in '.pdb','.exp','.lib','.ilk','.obj','.iobj','.ipdb','.map','.log' } |
+    Remove-Item -Force
+
 Push-Location (Join-Path $root 'installer')
 try {
-    & $makensis "/DPUBLISH_DIR=$PublishDir" "/DASSETS_DIR=$((Join-Path $root 'assets'))" "/DSOURCE_ROOT=$root" 'setup.nsi'
+    $output = Join-Path $root "build\ExeSqueeze-1.0.0-Setup.exe"
+    & $makensis "/DPUBLISH_DIR=$staging" "/DASSETS_DIR=$((Join-Path $root 'assets'))" "/DSOURCE_ROOT=$root" "/DOUTFILE=$output" 'setup.nsi'
     if ($LASTEXITCODE -ne 0) { throw "NSIS compilation failed ($LASTEXITCODE)" }
 }
-finally { Pop-Location }
+finally {
+    Pop-Location
+    Remove-Item -Recurse -Force $staging -ErrorAction SilentlyContinue
+}

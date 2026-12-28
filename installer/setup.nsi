@@ -20,7 +20,10 @@ ManifestDPIAware true
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 Name "${APP_NAME} ${APP_VERSION}"
-OutFile "..\build\ExeSqueeze-${APP_VERSION}-Setup.exe"
+!ifndef OUTFILE
+  !define OUTFILE "..\build\ExeSqueeze-${APP_VERSION}-Setup.exe"
+!endif
+OutFile "${OUTFILE}"
 InstallDir "$PROGRAMFILES64\ExeSqueeze"
 InstallDirRegKey HKLM "${UNINST_KEY}" "InstallLocation"
 
