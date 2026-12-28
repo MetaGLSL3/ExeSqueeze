@@ -1,0 +1,46 @@
+name: build-test-package
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build engine and tests
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - name: Build WinUI
+        shell: pwsh
+        run: ./scripts/build-ui.ps1
+      - name: Build installer
+        shell: pwsh
+        run: ./scripts/build-installer.ps1
+      - name: Verify binaries are not UPX-packed
+        shell: pwsh
+        run: ./scripts/check-no-upx.ps1 -Files @('build/ui/x64/Release/ExeSqueeze.exe','build/ExeSqueeze-1.0.0-Setup.exe')
+      - name: Sign binaries
+        shell: pwsh
+        env:
+          EXESQUEEZE_SIGN_PFX_BASE64: ${{ secrets.EXESQUEEZE_SIGN_PFX_BASE64 }}
+          EXESQUEEZE_SIGN_PASSWORD: ${{ secrets.EXESQUEEZE_SIGN_PASSWORD }}
+        run: ./scripts/sign.ps1 -Files @('build/ui/x64/Release/ExeSqueeze.exe','build/ExeSqueeze-1.0.0-Setup.exe')
+      - name: Checksums
+        shell: pwsh
+        run: ./scripts/sha256.ps1 -Files @('build/ui/x64/Release/ExeSqueeze.exe','build/ExeSqueeze-1.0.0-Setup.exe')
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExeSqueeze-package
+          if-no-files-found: error
+          path: |
+            build/ExeSqueeze-1.0.0-Setup.exe
+            build/ui/x64/Release/ExeSqueeze.exe
+            SHA256SUMS.txt

@@ -1,0 +1,15 @@
+build/
+out/
+dist/
+.vs/
+*.user
+*.suo
+x64/
+ARM64/
+packages/
+Generated Files/
+CMakeUserPresets.json
+*.log
+*.bak
+*.pfx
+obj/

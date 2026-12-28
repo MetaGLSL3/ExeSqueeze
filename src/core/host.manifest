@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Any executable that links the `core` library touches user file paths directly (safety.cpp,
+  pe.cpp, std::filesystem) rather than only through the engine subprocess, so it needs the same
+  two opt-ins as ExeSqueeze.Engine.exe (see src/engine/engine.manifest):
+
+  - activeCodePage=UTF-8: narrow strings default to UTF-8 instead of the system ANSI code page,
+    so non-ASCII file names round-trip correctly through any narrow-string code path.
+  - longPathAware: lifts the ~260 character MAX_PATH limit for this process's Win32 calls.
+    This still requires the "Enable Win32 long paths" policy to be turned on in Windows itself;
+    the manifest alone is necessary but not sufficient (see docs/ENGINE.md).
+
+  Embed with host.rc (MinGW / windres) or by adding this file directly to an MSVC target's
+  sources (MSVC recognizes a loose .manifest file and embeds it automatically).
+-->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage>
+      <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+    </windowsSettings>
+  </application>
+</assembly>

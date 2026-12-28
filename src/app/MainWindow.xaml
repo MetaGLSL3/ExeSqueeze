@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- Texts come from Strings/en-US/Resources.resw through x:Uid. Colors come from theme
+     resources, so light, dark and high-contrast themes need no extra work. -->
+<Window
+    x:Class="ExeSqueeze.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ExeSqueeze">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <!-- A background, even transparent, is needed to receive drops on empty areas -->
+    <Grid x:Name="Root" Background="Transparent" AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="AppTitleBar" Padding="16,0,0,0">
+            <TextBlock Text="ExeSqueeze" VerticalAlignment="Center"
+                       Style="{StaticResource CaptionTextBlockStyle}" />
+        </Grid>
+
+        <NavigationView x:Name="Nav" Grid.Row="1" PaneDisplayMode="Top" IsBackButtonVisible="Collapsed"
+                        IsSettingsVisible="True" SelectionChanged="OnNavigation">
+            <NavigationView.MenuItems>
+                <NavigationViewItem x:Name="FilesItem" x:Uid="FilesItem" />
+                <NavigationViewItem x:Name="AboutItem" x:Uid="AboutItem" />
+            </NavigationView.MenuItems>
+            <Grid>
+
+                <!-- Files -->
+                <Grid x:Name="FilesView">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="260" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" Margin="16,8">
+                        <Button x:Name="AddButton" x:Uid="AddButton" Click="OnAddFiles">
+                            <Button.KeyboardAccelerators>
+                                <KeyboardAccelerator Key="O" Modifiers="Control" />
+                            </Button.KeyboardAccelerators>
+                        </Button>
+                        <Button x:Name="CompressButton" x:Uid="CompressButton" Click="OnCompress" IsEnabled="False" Style="{StaticResource AccentButtonStyle}">
+                            <Button.KeyboardAccelerators>
+                                <KeyboardAccelerator Key="Enter" Modifiers="Control" />
+                            </Button.KeyboardAccelerators>
+                        </Button>
+                        <Button x:Name="DecompressButton" x:Uid="DecompressButton" Click="OnDecompress" IsEnabled="False">
+                            <Button.KeyboardAccelerators>
+                                <KeyboardAccelerator Key="D" Modifiers="Control" />
+                            </Button.KeyboardAccelerators>
+                        </Button>
+                        <Button x:Name="TestButton" x:Uid="TestButton" Click="OnTest" IsEnabled="False">
+                            <Button.KeyboardAccelerators>
+                                <KeyboardAccelerator Key="T" Modifiers="Control" />
+                            </Button.KeyboardAccelerators>
+                        </Button>
+                        <Button x:Name="CancelButton" x:Uid="CancelButton" Click="OnCancel" IsEnabled="False">
+                            <Button.KeyboardAccelerators>
+                                <KeyboardAccelerator Key="Escape" />
+                            </Button.KeyboardAccelerators>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel x:Name="OverallPanel" Grid.Row="1" Grid.ColumnSpan="2" Margin="16,0,16,8"
+                                Spacing="4" Visibility="Collapsed">
+                        <ProgressBar x:Name="OverallBar" x:Uid="OverallBar" />
+                        <TextBlock x:Name="SummaryText" AutomationProperties.LiveSetting="Polite"
+                                   Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+
+                    <!-- Same column widths and padding as the item template -->
+                    <Grid Grid.Row="2" Padding="16,0,12,8" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="70" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Uid="HeaderName" Grid.Column="0" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Uid="HeaderFormat" Grid.Column="1" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Uid="HeaderOriginalSize" Grid.Column="2" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Uid="HeaderNewSize" Grid.Column="3" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Uid="HeaderRatio" Grid.Column="4" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Uid="HeaderStatus" Grid.Column="5" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    </Grid>
+
+                    <ListView x:Name="FileList" x:Uid="FileList" Grid.Row="3" SelectionMode="Extended">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="local:FileItem">
+                                <Grid ColumnSpacing="12" ToolTipService.ToolTip="{x:Bind Path}"
+                                      AutomationProperties.Name="{x:Bind Description, Mode=OneWay}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="3*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="70" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{x:Bind Format, Mode=OneWay}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{x:Bind OriginalSize, Mode=OneWay}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="3" Text="{x:Bind NewSize, Mode=OneWay}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="4" Text="{x:Bind Ratio, Mode=OneWay}" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="5" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind Status, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                                        <!-- UPX gives no percentage: indeterminate while running -->
+                                        <ProgressBar x:Uid="RowProgress" IsIndeterminate="{x:Bind IsRunning, Mode=OneWay}"
+                                                     Visibility="{x:Bind IsRunning, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <TextBlock x:Name="EmptyHint" x:Uid="EmptyHint" Grid.Row="3"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                    <Expander x:Uid="LogExpander" Grid.Row="4" Grid.ColumnSpan="2" Margin="16,8"
+                              HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                        <StackPanel Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Uid="CopyLogButton" Click="OnCopyLog" />
+                                <Button x:Name="ExportButton" x:Uid="ExportLogButton" Click="OnExportLog" />
+                                <Button x:Uid="ClearLogButton" Click="OnClearLog" />
+                            </StackPanel>
+                            <TextBox x:Name="LogBox" x:Uid="LogBox" Height="160" IsReadOnly="True"
+                                     AcceptsReturn="True" FontFamily="Consolas" TextWrapping="NoWrap"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+                        </StackPanel>
+                    </Expander>
+
+                    <ContentControl x:Name="OptionsHost" Grid.Column="1" Grid.Row="2" Grid.RowSpan="2"
+                                    IsTabStop="False" HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch">
+                        <ScrollViewer>
+                            <StackPanel Padding="16,0,16,16" Spacing="8">
+                                <TextBlock x:Uid="OptionsTitle" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <ComboBox x:Name="LevelBox" x:Uid="LevelBox" HorizontalAlignment="Stretch">
+                                    <ComboBoxItem x:Uid="Level1" />
+                                    <ComboBoxItem Content="2" />
+                                    <ComboBoxItem Content="3" />
+                                    <ComboBoxItem Content="4" />
+                                    <ComboBoxItem Content="5" />
+                                    <ComboBoxItem Content="6" />
+                                    <ComboBoxItem Content="7" />
+                                    <ComboBoxItem x:Uid="Level8" />
+                                    <ComboBoxItem Content="9" />
+                                    <ComboBoxItem x:Uid="LevelBest" />
+                                </ComboBox>
+                                <CheckBox x:Name="BruteBox" x:Uid="BruteBox" />
+                                <CheckBox x:Name="UltraBruteBox" x:Uid="UltraBruteBox" />
+                                <CheckBox x:Name="LzmaBox" x:Uid="LzmaBox" />
+                                <CheckBox x:Name="BackupBox" x:Uid="BackupBox" />
+                                <TextBox x:Name="OutputBox" x:Uid="OutputBox" IsReadOnly="True" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button x:Name="BrowseButton" x:Uid="BrowseButton" Click="OnBrowse" />
+                                    <Button x:Uid="ClearButton" Click="OnClearOutput" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </ContentControl>
+                </Grid>
+
+                <!-- Settings -->
+                <ScrollViewer x:Name="SettingsView" Visibility="Collapsed">
+                    <StackPanel Padding="24" Spacing="12" MaxWidth="480" HorizontalAlignment="Left">
+                        <TextBlock x:Uid="SettingsTitle" Style="{StaticResource TitleTextBlockStyle}" />
+                        <ComboBox x:Name="ThemeBox" x:Uid="ThemeBox" MinWidth="240" SelectionChanged="OnDefaultSelected">
+                            <ComboBoxItem x:Uid="ThemeSystem" />
+                            <ComboBoxItem x:Uid="ThemeLight" />
+                            <ComboBoxItem x:Uid="ThemeDark" />
+                        </ComboBox>
+                        <TextBlock x:Uid="DefaultsTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <ComboBox x:Name="DefaultLevelBox" x:Uid="LevelBox" MinWidth="240" SelectionChanged="OnDefaultSelected">
+                            <ComboBoxItem x:Uid="Level1" />
+                            <ComboBoxItem Content="2" />
+                            <ComboBoxItem Content="3" />
+                            <ComboBoxItem Content="4" />
+                            <ComboBoxItem Content="5" />
+                            <ComboBoxItem Content="6" />
+                            <ComboBoxItem Content="7" />
+                            <ComboBoxItem x:Uid="Level8" />
+                            <ComboBoxItem Content="9" />
+                            <ComboBoxItem x:Uid="LevelBest" />
+                        </ComboBox>
+                        <CheckBox x:Name="DefaultBruteBox" x:Uid="BruteBox" Click="OnDefaultClicked" />
+                        <CheckBox x:Name="DefaultUltraBruteBox" x:Uid="UltraBruteBox" Click="OnDefaultClicked" />
+                        <CheckBox x:Name="DefaultLzmaBox" x:Uid="LzmaBox" Click="OnDefaultClicked" />
+                        <CheckBox x:Name="DefaultBackupBox" x:Uid="BackupBox" Click="OnDefaultClicked" />
+                        <TextBox x:Name="DefaultOutputBox" x:Uid="OutputBox" IsReadOnly="True" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="DefaultBrowseButton" x:Uid="BrowseButton" Click="OnBrowseDefault" />
+                            <Button x:Uid="ClearButton" Click="OnClearDefaultOutput" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- About -->
+                <ScrollViewer x:Name="AboutView" Visibility="Collapsed">
+                    <StackPanel Padding="24" Spacing="8">
+                        <TextBlock Text="ExeSqueeze" Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock x:Name="VersionText" IsTextSelectionEnabled="True" />
+                        <TextBlock x:Name="UpxText" IsTextSelectionEnabled="True" />
+                        <TextBlock x:Uid="DisclaimerText" TextWrapping="Wrap" />
+                        <TextBlock x:Uid="LicenseText" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <HyperlinkButton x:Name="SourceLink" x:Uid="SourceLink" Visibility="Collapsed" />
+                            <HyperlinkButton x:Uid="UpxLink" NavigateUri="https://github.com/upx/upx" />
+                        </StackPanel>
+                        <ComboBox x:Name="LicenseBox" x:Uid="LicenseBox" MinWidth="320" SelectionChanged="OnLicenseSelected" />
+                        <TextBox x:Name="LicenseViewer" x:Uid="LicenseViewer" Height="300" IsReadOnly="True"
+                                 AcceptsReturn="True" FontFamily="Consolas" TextWrapping="Wrap"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Window>

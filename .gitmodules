@@ -1,0 +1,3 @@
+[submodule "third_party/upx"]
+	path = third_party/upx
+	url = https://github.com/upx/upx.git

@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+namespace ExeSqueeze
+{
+    [default_interface]
+    runtimeclass FileItem : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        String Name { get; };
+        String Path { get; };
+        String Format { get; };
+        String OriginalSize { get; };
+        String NewSize { get; };
+        String Ratio { get; };
+        String Status { get; };
+        String Description { get; };
+        Boolean IsRunning { get; };
+    }
+}

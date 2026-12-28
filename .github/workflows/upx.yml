@@ -1,0 +1,18 @@
+name: upstream-upx
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build and round trip
+        shell: pwsh
+        run: ./scripts/build-upx.ps1
+      - name: Build engine and run core tests
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - name: Build the WinUI app
+        shell: pwsh
+        run: ./scripts/build-ui.ps1

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="FilesItem.Content" xml:space="preserve"><value>Files</value></data>
+  <data name="AboutItem.Content" xml:space="preserve"><value>About</value></data>
+  <data name="AddButton.Content" xml:space="preserve"><value>Add files</value></data>
+  <data name="CompressButton.Content" xml:space="preserve"><value>Compress</value></data>
+  <data name="DecompressButton.Content" xml:space="preserve"><value>Decompress</value></data>
+  <data name="TestButton.Content" xml:space="preserve"><value>Test</value></data>
+  <data name="CancelButton.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="OverallBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Overall progress</value></data>
+  <data name="RowProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>File in progress</value></data>
+  <data name="HeaderName.Text" xml:space="preserve"><value>Name</value></data>
+  <data name="HeaderFormat.Text" xml:space="preserve"><value>Format</value></data>
+  <data name="HeaderOriginalSize.Text" xml:space="preserve"><value>Original size</value></data>
+  <data name="HeaderNewSize.Text" xml:space="preserve"><value>New size</value></data>
+  <data name="HeaderRatio.Text" xml:space="preserve"><value>Ratio</value></data>
+  <data name="HeaderStatus.Text" xml:space="preserve"><value>Status</value></data>
+  <data name="FileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Files</value></data>
+  <data name="EmptyHint.Text" xml:space="preserve"><value>Drop files or folders here</value></data>
+  <data name="LogExpander.Header" xml:space="preserve"><value>Log</value></data>
+  <data name="CopyLogButton.Content" xml:space="preserve"><value>Copy</value></data>
+  <data name="ExportLogButton.Content" xml:space="preserve"><value>Export</value></data>
+  <data name="ClearLogButton.Content" xml:space="preserve"><value>Clear log</value></data>
+  <data name="LogBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Log</value></data>
+  <data name="OptionsTitle.Text" xml:space="preserve"><value>Options</value></data>
+  <data name="LevelBox.Header" xml:space="preserve"><value>Compression level</value></data>
+  <data name="Level1.Content" xml:space="preserve"><value>1 (fastest)</value></data>
+  <data name="Level8.Content" xml:space="preserve"><value>8 (default)</value></data>
+  <data name="LevelBest.Content" xml:space="preserve"><value>Best (--best)</value></data>
+  <data name="BruteBox.Content" xml:space="preserve"><value>Brute (slow)</value></data>
+  <data name="UltraBruteBox.Content" xml:space="preserve"><value>Ultra brute (very slow)</value></data>
+  <data name="LzmaBox.Content" xml:space="preserve"><value>LZMA</value></data>
+  <data name="BackupBox.Content" xml:space="preserve"><value>Keep a .bak backup</value></data>
+  <data name="OutputBox.Header" xml:space="preserve"><value>Output folder</value></data>
+  <data name="OutputBox.PlaceholderText" xml:space="preserve"><value>Replace the source file</value></data>
+  <data name="BrowseButton.Content" xml:space="preserve"><value>Browse</value></data>
+  <data name="ClearButton.Content" xml:space="preserve"><value>Clear</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="ThemeBox.Header" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeSystem.Content" xml:space="preserve"><value>Use Windows setting</value></data>
+  <data name="ThemeLight.Content" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark.Content" xml:space="preserve"><value>Dark</value></data>
+  <data name="DefaultsTitle.Text" xml:space="preserve"><value>Default options</value></data>
+  <data name="DisclaimerText.Text" xml:space="preserve"><value>Unofficial project. It is not affiliated with, endorsed by or supported by the UPX authors.</value></data>
+  <data name="LicenseText.Text" xml:space="preserve"><value>Licensed under GPL-2.0-or-later. This program is distributed without any warranty.</value></data>
+  <data name="SourceLink.Content" xml:space="preserve"><value>ExeSqueeze source code</value></data>
+  <data name="UpxLink.Content" xml:space="preserve"><value>UPX source code</value></data>
+  <data name="LicenseBox.Header" xml:space="preserve"><value>Licenses and notices</value></data>
+  <data name="LicenseViewer.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>License text</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="AboutUpx" xml:space="preserve"><value>Built with UPX {0}</value></data>
+  <data name="StatusReading" xml:space="preserve"><value>Reading…</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Ready</value></data>
+  <data name="StatusSigned" xml:space="preserve"><value>Signed</value></data>
+  <data name="StatusPacked" xml:space="preserve"><value>Packed</value></data>
+  <data name="StatusCompressing" xml:space="preserve"><value>Compressing…</value></data>
+  <data name="StatusDecompressing" xml:space="preserve"><value>Decompressing…</value></data>
+  <data name="StatusTesting" xml:space="preserve"><value>Testing…</value></data>
+  <data name="StatusCompressed" xml:space="preserve"><value>Compressed</value></data>
+  <data name="StatusDecompressed" xml:space="preserve"><value>Decompressed</value></data>
+  <data name="StatusCompressedWarning" xml:space="preserve"><value>Compressed (warning)</value></data>
+  <data name="StatusDecompressedWarning" xml:space="preserve"><value>Decompressed (warning)</value></data>
+  <data name="StatusTestOk" xml:space="preserve"><value>Test OK</value></data>
+  <data name="StatusNotFound" xml:space="preserve"><value>Not found</value></data>
+  <data name="StatusUnsupported" xml:space="preserve"><value>Unsupported</value></data>
+  <data name="StatusReadError" xml:space="preserve"><value>Read or write error</value></data>
+  <data name="StatusEngineMissing" xml:space="preserve"><value>Engine missing</value></data>
+  <data name="StatusReadOnly" xml:space="preserve"><value>Read-only</value></data>
+  <data name="StatusInUse" xml:space="preserve"><value>In use</value></data>
+  <data name="StatusError" xml:space="preserve"><value>Error</value></data>
+  <data name="StatusAlreadyPacked" xml:space="preserve"><value>Already packed</value></data>
+  <data name="StatusNotPacked" xml:space="preserve"><value>Not packed</value></data>
+  <data name="StatusNotCompressible" xml:space="preserve"><value>Not compressible</value></data>
+  <data name="StatusOutputExists" xml:space="preserve"><value>Output exists</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="StatusSignedSkipped" xml:space="preserve"><value>Signed, skipped</value></data>
+  <data name="StatusVerificationFailed" xml:space="preserve"><value>Verification failed</value></data>
+  <data name="Progress" xml:space="preserve"><value>{0} of {1} files</value></data>
+  <data name="SignedTitle" xml:space="preserve"><value>Signed files</value></data>
+  <data name="SignedMessage" xml:space="preserve"><value>{0} of the selected files have a digital signature. The result will no longer have a valid signature.</value></data>
+  <data name="SignedContinue" xml:space="preserve"><value>Continue</value></data>
+  <data name="SignedSkip" xml:space="preserve"><value>Skip signed files</value></data>
+  <data name="SignedCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="LogFileType" xml:space="preserve"><value>Text file</value></data>
+  <data name="LogExportFailed" xml:space="preserve"><value>The log could not be saved.</value></data>
+  <data name="SettingsSaveFailed" xml:space="preserve"><value>The settings could not be saved.</value></data>
+</root>

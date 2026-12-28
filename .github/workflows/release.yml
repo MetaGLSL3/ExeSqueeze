@@ -1,0 +1,42 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build and test
+        shell: pwsh
+        run: |
+          ./scripts/build.ps1
+          ./scripts/build-ui.ps1
+          ./scripts/build-installer.ps1
+      - name: Sign binaries
+        shell: pwsh
+        env:
+          EXESQUEEZE_SIGN_PFX_BASE64: ${{ secrets.EXESQUEEZE_SIGN_PFX_BASE64 }}
+          EXESQUEEZE_SIGN_PASSWORD: ${{ secrets.EXESQUEEZE_SIGN_PASSWORD }}
+        run: ./scripts/sign.ps1 -Files @('build/ui/x64/Release/ExeSqueeze.exe','build/ExeSqueeze-1.0.0-Setup.exe')
+      - name: Create source archive and checksums
+        shell: pwsh
+        run: |
+          ./scripts/create-release-source.ps1
+          ./scripts/sha256.ps1 -Files @('build/ExeSqueeze-1.0.0-Setup.exe','build/ui/x64/Release/ExeSqueeze.exe','build/ExeSqueeze-source.zip')
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/ExeSqueeze-1.0.0-Setup.exe
+            build/ui/x64/Release/ExeSqueeze.exe
+            build/ExeSqueeze-source.zip
+            SHA256SUMS.txt
