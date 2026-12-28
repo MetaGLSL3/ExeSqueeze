@@ -20,7 +20,12 @@ jobs:
         run: |
           ./scripts/build.ps1
           ./scripts/build-ui.ps1
-          ./scripts/build-installer.ps1
+      - name: Install NSIS
+        shell: pwsh
+        run: choco install nsis -y --no-progress
+      - name: Build installer
+        shell: pwsh
+        run: ./scripts/build-installer.ps1
       - name: Sign binaries
         shell: pwsh
         env:
