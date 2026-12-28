@@ -69,7 +69,7 @@ UPX is designed as a command-line program, not as a library. This is the riskies
 - [x] Drag and drop for files and folders
 - [x] File picker (correctly initialized with the window handle)
 - [x] File list: name, format, original size, new size, ratio, status
-- [x] Options panel:
+- [ ] Options panel:
   - [x] Compression level (`-1` to `-9`, `--best`)
   - [x] `--brute` and `--ultra-brute`
   - [x] LZMA toggle
